@@ -125,5 +125,4 @@ Data Analytics Enthusiast | SQL • Python • Power BI • Excel
 ![Monthly Order Revenue Trend](Screenshots/monthly_order_revenue.png)
 ![Subscription Plan Revenue](Screenshots/subscription_plan_revenue.png)
 ![Payment Mode Revenue & AOV](Screenshots/payment_mode_aov.png)
-![Sign-Up vs. First Browse Lag](Screenshots/signup_to_browse_lag.png)
 
