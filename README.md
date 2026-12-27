@@ -26,7 +26,7 @@ This project addresses that problem by building a reproducible `pandas` and `Plo
 - Quantify stage-to-checkout conversion rates (`Browse`, `Sign_Up`, `Add_to_Cart`).
 - Inspect signed day differences between lifecycle milestones (such as `Sign_Up` vs. first `Browse`).
 - Benchmark payment modes using both order volume, total revenue, and Average Order Value (AOV).
-- Package the notebook, SQL queries, and visual gallery into a clean GitHub repository.
+- Package the Python notebook, datasets, and visualizations into a well-organized GitHub repository.
 
 ## Dataset Description
 
@@ -37,6 +37,18 @@ This project works with event, order, checkout, and subscription datasets coveri
 | Orders & Checkout Data | Contains 127 order records totaling **₹6,25,194.65**, linked to checkout and payment attributes (`Cust_ID`, order dates, payment modes, order amounts). |
 | Funnel Activity Logs | Tracks user events across `Browse` (681), `Sign_Up` (478), `Add_to_Cart` (287), `Checkout` (127), `Review`, and `Return/Refund`. |
 | Subscription Plans | Captures recurring/plan revenue totaling **₹1,07,760.00** across 6 plan tiers/buckets. |
+
+### Dataset Files
+
+The project uses five CSV files stored in the `Dataset` folder.
+
+| File Name | Description |
+|-----------|-------------|
+| `cust_activity.csv` | Contains customer activity records used to analyze user interactions and conversion funnel stages. |
+| `cust_bio.csv` | Contains customer demographic information used for customer segmentation and city-wise analysis. |
+| `cust_sub.csv` | Contains customer subscription information used for subscription analysis. |
+| `orders.csv` | Contains customer order records used for order counts, revenue analysis, and payment-related reporting. |
+| `sp.csv` | Contains subscription plan information used to analyze different subscription plans and their revenue contribution. |
 
 ### Dataset Schema & Integrity Checks
 
@@ -49,9 +61,8 @@ Before finalizing visualizations, key structural checks were enforced:
 ## Tools & Technologies
 
 - **Python:** Core programming language for data wrangling, funnel calculations, and analysis.
-- **pandas:** Data loading, deduplication, merges, grouping, and time-series bucketing.
+- **pandas:** Data cleaning, merging, grouping, aggregation, and time-based analysis using functions such as `groupby()` and `shift()`.
 - **Plotly Express (`plotly.express`):** Interactive bar, funnel, and distribution visualizations.
-- **SQL (CTEs, Window Functions, Views):** Analytical querying and stage-level aggregations.
 - **Jupyter Notebook:** Interactive execution, QA checks, and documentation.
 - **GitHub:** Version control, repository hosting, and portfolio presentation.
 
@@ -111,6 +122,95 @@ The Jupyter notebook is structured into sequential analysis and visualization bl
 - **Highest Ticket Size:** `Credit_Card` leads on AOV (**₹5,317.16**), whereas `Net Banking` leads on total collected value (**₹1,37,780.34** across 29 orders).
 - **Attribution Edge Cases:** Records like `CUS_121` (where `Sign_Up` precedes first recorded `Browse`) show why raw `abs()` day-diff metrics can distort onboarding timelines.
 - **Subscription Contribution:** Plan revenue (**₹1,07,760.00**) provides an additional layer alongside transactional order value (**₹6,25,194.65**).
+
+## How to Run This Project
+
+Follow the steps below to run the Funnel Analysis project locally.
+
+### Step 1: Clone the Repository
+
+```bash
+git clone https://github.com/Kanishkumar22/user-conversion-funnel-orders-analytics.git
+cd user-conversion-funnel-orders-analytics
+```
+
+### Step 2: Create a Virtual Environment
+
+```bash
+python -m venv .venv
+```
+
+### Step 3: Activate the Virtual Environment
+
+**Windows (Command Prompt):**
+
+```cmd
+.venv\Scripts\activate
+```
+
+**Windows (PowerShell):**
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+**macOS / Linux:**
+
+```bash
+source .venv/bin/activate
+```
+
+### Step 4: Install Required Dependencies
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+### Step 5: Launch Jupyter Notebook
+
+```bash
+jupyter notebook
+```
+
+Open the following notebook:
+
+`Funnel_Analysis_Project.ipynb`
+
+### Step 6: Dataset Configuration
+
+Ensure that the five CSV files are available inside
+the `Dataset` folder:
+
+- `cust_activity.csv`
+- `cust_bio.csv`
+- `cust_sub.csv`
+- `orders.csv`
+- `sp.csv`
+
+The notebook should load the datasets using relative paths.
+
+Example:
+
+```python
+ca = pd.read_csv('Dataset/cust_activity.csv')
+```
+
+### Step 7: Run the Analysis
+
+Run the notebook cells sequentially to reproduce
+the exploratory analysis, funnel conversion metrics,
+revenue calculations, and visualizations.
+
+### Step 8: Deactivate the Virtual Environment
+
+After completing the analysis, run:
+
+```bash
+deactivate
+```
+
+> **Note:** Python and Git must be installed before
+> following these steps.
 
 ## Author
 
