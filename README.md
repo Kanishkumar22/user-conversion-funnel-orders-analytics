@@ -119,10 +119,21 @@ Data Analytics Enthusiast | SQL • Python • Power BI • Excel
 
 ## Screenshots
 
+### Overall Conversion Funnel
 ![Overall Conversion Funnel](Screenshots/funnel_overall.png)
+
+### City-Wise Funnel Comparison
 ![City-Wise Funnel Comparison 1](Screenshots/funnel_city_comparison_1.png)
+
 ![City-Wise Funnel Comparison 2](Screenshots/funnel_city_comparison_2.png)
+
+### Monthly Order Revenue
 ![Monthly Order Revenue Trend](Screenshots/monthly_order_revenue.png)
+
+### Subscription Plan Revenue
 ![Subscription Plan Revenue](Screenshots/subscription_plan_revenue.png)
-![Payment Mode Revenue & AOV](Screenshots/payment_mode_aov.png)
+
+### Payment Mode Analysis
+![Payment Mode Revenue and AOV](Screenshots/payment_mode_aov.png)
+
 
